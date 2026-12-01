@@ -2,7 +2,7 @@ from classes import Truck, Equipment, Yard
 
 
 def main():
-# 1. Fleet: equipment 1 and 4 start busy
+    # 1. Fleet: equipment 1 and 4 start busy
     fleet = [
         Equipment(1, "RTG", busy=True),
         Equipment(2, "RTG"),
@@ -11,10 +11,8 @@ def main():
         Equipment(5, "RS"),
     ]
 
-
-    # 2. yard with a fleet
+    # 2. Yard with a fleet
     yard = Yard(fleet)
-
 
     # 3. Trucks in the same order as in the original simulator
     trucks = [
@@ -25,24 +23,20 @@ def main():
         Truck("DEF5678", "Tiago",  "NXDU 222445-3", "E", "RTG", "10:00", 50),
     ]
 
-
     # 4. Each truck enters through the yard
     for truck in trucks:
         yard.add_truck(truck)
-
 
     # 5. Initial report
     yard.print_report()
     print("===========================")
 
-
-    # 6. Release RTG 2(fleet[1]) Tiago is attended 
+    # 6. Release RTG 2 (fleet[1]): Tiago is attended
     yard.release_equipment(fleet[1])
     yard.print_report()
     print("===========================")
 
-
-    # 7. Release RS 4(fleet[3]) Jack is attended
+    # 7. Release RS 4 (fleet[3]): Jack is attended
     yard.release_equipment(fleet[3])
     yard.print_report()
 
