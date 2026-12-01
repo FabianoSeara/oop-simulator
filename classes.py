@@ -25,7 +25,7 @@ class Equipment:
         self.equipment_id = equipment_id
         self.equipment_type = equipment_type
         self.busy = busy
-        self.current_truck = current_truck    
+        self.current_truck = current_truck
 
     def release(self):
         self.busy = False
@@ -38,7 +38,7 @@ class Equipment:
 
 class Yard:
     def __init__(self, equipment_list):
-        self.equipment_list = equipment_list    
+        self.equipment_list = equipment_list
         self.waiting = []                        # Queue of Truck objects (FIFO)
         self.all_trucks = []                     # Every truck that entered the yard
 
@@ -48,7 +48,7 @@ class Yard:
         process_truck(truck, self.equipment_list)
         if truck.departure_time is None:
             self.waiting.append(truck)
-            
+
 
     def release_equipment(self, equipment):
         equipment.release()
@@ -78,7 +78,7 @@ class Yard:
         print(f"Attended: {attended}")
         print(f"Waiting: {waiting}")
         print(f"Total: {total}")
-        print(f"Average service time: {average:.1f} min") 
+        print(f"Average service time: {average:.1f} min")
 
 
 def find_available_equipment(needed_type, equipment_list):
@@ -98,20 +98,4 @@ def process_truck(truck, equipment_list):
         truck.calculate_departure_time(truck.arrival_time, truck.service_duration)
     # 3. If not found, provide notification that it is still waiting
     else:
-        print(f"Truck {truck.license_plate} waiting equipment ...{truck.equipment_needed} available...")
-    
-
-
-
-
-
-
-    
-  
-
-    
-
-
-
-
-    
+        print(f"Truck {truck.license_plate} waiting for an available {truck.equipment_needed}...")
